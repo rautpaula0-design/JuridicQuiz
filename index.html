@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEX QUIZ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f8;color:#192944}
+header{background:#14284b;color:white;text-align:center;padding:28px 12px}
+header h1{font-size:36px;letter-spacing:3px;margin:0}
+main{max-width:720px;margin:24px auto;padding:0 14px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:8px;font-size:16px}
+button{border:0;border-radius:8px;padding:13px 17px;background:#2456a6;color:white;font-size:16px;margin-top:12px}
+.answer{display:block;width:100%;text-align:left;background:#edf2fa;color:#192944;border:1px solid #d5deeb;margin:9px 0}
+button:disabled{opacity:.6}
+.hidden{display:none}
+#feedback{font-weight:bold}
+footer{text-align:center;padding:20px;color:#65738a}
+</style>
+</head>
+<body>
+<header>
+<h1>LEX QUIZ</h1>
+<p>Testează-ți cunoștințele juridice!</p>
+</header>
+<main>
+<section class="card" id="start">
+<h2>Începe un test</h2>
+<label for="player">Numele sau pseudonimul tău</label>
+<input id="player" maxlength="25" placeholder="Numele tău">
+<label for="category">Materia</label>
+<select id="category">
+<option value="toate">Toate materiile</option>
+<option value="civil">Drept civil</option>
+<option value="penal">Drept penal</option>
+<option value="constitutional">Drept constituțional</option>
+<option value="familiei">Dreptul familiei</option>
+<option value="muncii">Dreptul muncii</option>
+</select>
+<label for="level">Dificultate</label>
+<select id="level">
+<option value="toate">Toate nivelurile</option>
+<option value="incepator">Începător</option>
+<option value="mediu">Intermediar</option>
+<option value="avansat">Avansat</option>
+</select>
+<button onclick="startQuiz()">Începe testul</button>
+</section>
+<section class="card hidden" id="quiz">
+<p id="progress"></p>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="next" class="hidden" onclick="nextQuestion()">Următoarea întrebare</button>
+</section>
+<section class="card hidden" id="result">
+<h2>Rezultatul tău</h2>
+<h3 id="score"></h3>
+<p id="message"></p>
+<button onclick="location.reload()">Joacă din nou</button>
+</section>
+<section class="card">
+<h2>Clasament</h2>
+<ol id="leaderboard"></ol>
+<small>Clasamentul este salvat pe acest dispozitiv.</small>
+</section>
+</main>
+<footer>LEX QUIZ · Platformă educațională</footer>
+<script>
+const questions=[];
+function add(cat,level,q,correct,wrong1,wrong2){
+questions.push({cat,level,q,a:[correct,wrong1,wrong2],c:0});
+}
+
+/* DREPT CIVIL — 30 ÎNTREBĂRI */
+
+/* Începător */
+add("civil","incepator","Ce este o persoană fizică?","Omul, ca subiect de drept","O societate comercială","O instituție publică");
+add("civil","incepator","Care este legea civilă fundamentală în România?","Codul civil","Codul penal","Codul rutier");
+add("civil","incepator","Ce este patrimoniul?","Totalitatea drepturilor și obligațiilor patrimoniale ale unei persoane","Doar bunurile imobile","Doar veniturile lunare");
+add("civil","incepator","Ce este proprietatea?","Un drept real asupra unui bun","O sancțiune penală","Un contract de muncă");
+add("civil","incepator","Ce este un contract?","Un acord de voință destinat să producă efecte juridice","O simplă conversație fără efecte juridice","O hotărâre penală");
+add("civil","incepator","Ce este o obligație civilă?","O îndatorire juridică a debitorului față de creditor","O recomandare fără efecte juridice","O pedeapsă penală");
+add("civil","incepator","Ce reprezintă un bun mobil?","Un bun care poate fi deplasat fără să își piardă identitatea","Un teren","O clădire");
+add("civil","incepator","Ce este moștenirea?","Transmiterea patrimoniului unei persoane decedate","Un contract de muncă","O sancțiune administrativă");
+add("civil","incepator","Cine este creditorul?","Persoana care poate pretinde executarea unei obligații","Persoana care datorează prestația","Martorul unui contract");
+add("civil","incepator","Cine este debitorul?","Persoana care datorează executarea unei obligații","Persoana care primește întotdeauna o moștenire","Judecătorul cauzei");
+
+/* Intermediar */
+add("civil","mediu","Ce este capacitatea de folosință?","Aptitudinea persoanei de a avea drepturi și obligații civile","Aptitudinea de a vota","Dreptul de a conduce un vehicul");
+add("civil","mediu","Ce este capacitatea de exercițiu?","Aptitudinea de a încheia singură acte juridice civile, în condițiile legii","Dreptul de a primi o moștenire exclusiv","Obligația de a plăti impozite");
+add("civil","mediu","Ce principiu trebuie respectat la executarea obligațiilor civile?","Buna-credință","Secretul absolut","Răspunderea penală");
+add("civil","mediu","Ce este uzufructul?","Dreptul de a folosi bunul altuia și de a-i culege fructele, cu respectarea obligațiilor legale","Dreptul de a distruge bunul altuia","Un contract de vânzare");
+add("civil","mediu","Ce este prescripția extinctivă?","Stingerea dreptului material la acțiune prin neexercitarea sa în termenul legal","Dobândirea automată a cetățeniei","Anularea unei hotărâri penale");
+add("civil","mediu","Ce este un contract sinalagmatic?","Contractul în care obligațiile părților sunt reciproce și interdependente","Contractul încheiat de o singură persoană fără altă parte","Un act administrativ");
+add("civil","mediu","Ce este donația?","Contractul prin care o persoană transmite cu titlu gratuit un bun altei persoane","Un contract de muncă","Un împrumut cu dobândă obligatorie");
+add("civil","mediu","Ce este răspunderea civilă delictuală?","Obligația de a repara prejudiciul cauzat printr-o faptă ilicită, în condițiile legii","Obligația de a executa o pedeapsă penală","Obligația de a plăti impozite");
+add("civil","mediu","Ce este posesia?","Exercitarea în fapt a prerogativelor dreptului de proprietate asupra unui bun","Simpla deținere a unui document","Dreptul de a vota");
+add("civil","mediu","Ce este un bun imobil?","Un bun care nu poate fi deplasat fără să își schimbe natura sau destinația","Un telefon mobil","Un autoturism");
+
+/* Avansat */
+add("civil","avansat","Ce urmărește nulitatea absolută?","Sancționarea încălcării unei norme care ocrotește un interes general","Protejarea exclusivă a interesului unei singure părți","Prelungirea contractului");
+add("civil","avansat","Ce este rezoluțiunea unui contract?","Desființarea unui contract pentru neexecutarea culpabilă, în condițiile legii","Modificarea automată a prețului","Prelungirea contractului");
+add("civil","avansat","Ce este rezilierea?","Desființarea pentru viitor a unui contract cu executare succesivă, în condițiile legii","Transmiterea unei moșteniri","Încheierea unui contract nou");
+add("civil","avansat","Ce este simulația?","Operațiunea prin care se creează o aparență juridică diferită de raportul juridic real","O formă de răspundere penală","O modalitate de plată");
+add("civil","avansat","Ce reprezintă principiul relativității efectelor contractului?","Contractul produce efecte, ca regulă, între părțile sale","Contractul produce automat efecte față de toate persoanele","Contractul nu produce niciodată efecte");
+add("civil","avansat","Ce este novația?","Stingerea unei obligații vechi prin înlocuirea ei cu o obligație nouă, în condițiile legii","Transmiterea proprietății prin moștenire","Anularea unei sancțiuni");
+add("civil","avansat","Ce este acțiunea în revendicare?","Acțiunea prin care proprietarul neposesor cere restituirea bunului de la posesorul neproprietar","Acțiunea de divorț","Acțiunea de anulare a unei amenzi");
+add("civil","avansat","Ce este accesiunea?","Modul de dobândire a proprietății prin încorporarea unui bun în altul, în condițiile legii","O formă de prescripție penală","O sancțiune contractuală");
+add("civil","avansat","Ce este fideiusiunea?","Contractul prin care o persoană garantează obligația debitorului față de creditor","Un contract de donație","Un drept de vot");
+add("civil","avansat","Ce este rezerva succesorală?","Partea din moștenire rezervată moștenitorilor rezervatari, în condițiile legii","O taxă de succesiune","O parte din salariu");
+
+/* DREPT PENAL — 30 ÎNTREBĂRI */
+
+/* Începător */
+add("penal","incepator","Ce reglementează dreptul penal?","Infracțiunile și sancțiunile penale","Doar contractele comerciale","Doar căsătoria");
+add("penal","incepator","Care este principalul act normativ penal general?","Codul penal","Codul civil","Codul muncii");
+add("penal","incepator","Ce este o infracțiune?","O faptă prevăzută de legea penală, săvârșită cu vinovăție, nejustificată și imputabilă","Orice greșeală morală","Orice datorie");
+add("penal","incepator","Ce este o pedeapsă?","O sancțiune penală aplicată în condițiile legii","O recompensă civilă","Un contract");
+add("penal","incepator","Ce înseamnă principiul legalității incriminării?","Nicio faptă nu poate fi considerată infracțiune dacă nu era prevăzută de legea penală","Orice faptă poate fi pedepsită fără lege","Judecătorul poate inventa infracțiuni");
+add("penal","incepator","Ce este vinovăția?","Forma de atitudine psihică cerută de lege pentru existența infracțiunii","Valoarea prejudiciului","O sancțiune civilă");
+add("penal","incepator","Ce este legitima apărare?","O cauză justificativă în condițiile prevăzute de lege","O infracțiune distinctă","O pedeapsă complementară");
+add("penal","incepator","Ce este minoritatea în dreptul penal?","O cauză care influențează răspunderea penală potrivit vârstei și legii","O formă de contract","O sancțiune administrativă");
+add("penal","incepator","Ce este amenda penală?","O pedeapsă principală constând în plata unei sume de bani","O taxă școlară","O despăgubire contractuală");
+add("penal","incepator","Ce este tentativa?","Punerea în executare a intenției de a săvârși o infracțiune fără consumarea ei","O simplă intenție neexteriorizată","O faptă civilă");
+
+/* Intermediar */
+add("penal","mediu","Ce înseamnă intenția directă?","Autorul prevede rezultatul și urmărește producerea lui prin săvârșirea faptei","Autorul nu prevede rezultatul","Autorul acționează fără voință");
+add("penal","mediu","Ce înseamnă intenția indirectă?","Autorul prevede rezultatul și acceptă posibilitatea producerii lui","Autorul urmărește întotdeauna un rezultat diferit","Autorul nu prevede rezultatul");
+add("penal","mediu","Ce este culpa cu prevedere?","Autorul prevede rezultatul, dar nu îl acceptă, socotind fără temei că nu se va produce","Autorul urmărește rezultatul","Autorul nu poate prevedea nimic");
+add("penal","mediu","Ce este culpa fără prevedere?","Autorul nu prevede rezultatul, deși trebuia și putea să îl prevadă","Autorul acceptă rezultatul","Autorul urmărește rezultatul");
+add("penal","mediu","Ce este participația penală?","Contribuția mai multor persoane la săvârșirea unei infracțiuni, în formele legii","Participarea la un proces civil","Prezența martorilor la proces");
+add("penal","mediu","Ce este instigarea?","Determinarea cu intenție a unei persoane să săvârșească o faptă prevăzută de legea penală","Ajutorul acordat după consumarea faptei","Simpla prezență la locul faptei");
+add("penal","mediu","Ce este complicitatea?","Înlesnirea sau ajutarea cu intenție a săvârșirii unei fapte prevăzute de legea penală","Pronunțarea unei hotărâri","Formularea unei plângeri civile");
+add("penal","mediu","Ce este recidiva?","O formă a pluralității de infracțiuni definită de lege","O cauză de justificare","O formă de contract");
+add("penal","mediu","Ce este concursul de infracțiuni?","Săvârșirea mai multor infracțiuni în condițiile prevăzute de lege","Participarea mai multor judecători","Existența mai multor martori");
+add("penal","mediu","Ce este prescripția răspunderii penale?","O cauză care înlătură răspunderea penală prin trecerea termenului legal","O formă de despăgubire","O pedeapsă complementară");
+
+/* Avansat */
+add("penal","avansat","Ce este excesul neimputabil în legitimă apărare?","Depășirea limitelor apărării din cauza tulburării sau temerii, în condițiile legii","Orice reacție disproporționată este automat justificată","O formă de complicitate");
+add("penal","avansat","Ce este eroarea asupra unei norme extrapenale?","Necunoașterea sau cunoașterea greșită a unei împrejurări de care depinde caracterul penal al faptei, în condițiile legii","O eroare de calcul fiscal","O greșeală de procedură civilă");
+add("penal","avansat","Ce este pluralitatea intermediară?","Situația de pluralitate de infracțiuni definită de Codul penal între concurs și recidivă","O formă de participație civilă","O cauză justificativă");
+add("penal","avansat","Ce este infracțiunea continuată?","Săvârșirea la diferite intervale de timp a unor acțiuni sau inacțiuni care realizează aceeași infracțiune, în condițiile legii","O singură faptă fără repetare","O faptă care nu este prevăzută de lege");
+add("penal","avansat","Ce este infracțiunea complexă?","Infracțiunea în conținutul căreia intră ca element sau circumstanță agravantă o acțiune sau inacțiune care constituie prin ea însăși o faptă prevăzută de legea penală","O infracțiune săvârșită de mai multe persoane în orice situație","O faptă civilă");
+add("penal","avansat","Ce este o cauză de nepedepsire?","O împrejurare prevăzută de lege care înlătură aplicarea pedepsei în situația respectivă","O cauză care transformă automat fapta în contract","O sancțiune civilă");
+add("penal","avansat","Ce este individualizarea judiciară a pedepsei?","Stabilirea pedepsei concrete de către instanță în limitele și condițiile legii","Stabilirea pedepsei de către martori","Stabilirea automată a pedepsei de către poliție");
+add("penal","avansat","Ce reprezintă suspendarea executării pedepsei sub supraveghere?","O modalitate de individualizare a executării pedepsei, în condițiile legii","Achitarea automată a persoanei","Anularea infracțiunii");
+add("penal","avansat","Ce este desistarea?","O cauză de nepedepsire a tentativei în condițiile prevăzute de lege","O formă de recidivă","O pedeapsă complementară");
+add("penal","avansat","Ce este împiedicarea producerii rezultatului?","O conduită a autorului care poate atrage nepedepsirea tentativei, în condițiile legii","O formă de complicitate","O cauză de agravare automată");
+
+/* DREPT CONSTITUȚIONAL — 30 ÎNTREBĂRI */
+
+/* Începător */
+add("constitutional","incepator","Care este legea fundamentală a României?","Constituția","Codul civil","Codul penal");
+add("constitutional","incepator","Cum este definit statul român în Constituție?","Stat național, suveran și independent, unitar și indivizibil","Stat federal","Monarhie absolută");
+add("constitutional","incepator","Cui aparține suveranitatea națională?","Poporului român","Guvernului exclusiv","Instanțelor judecătorești");
+add("constitutional","incepator","Care sunt cele trei puteri clasice în stat?","Legislativă, executivă și judecătorească","Economică, socială și culturală","Locală, regională și europeană");
+add("constitutional","incepator","Care este capitala României potrivit Constituției?","Municipiul București","Cluj-Napoca","Iași");
+add("constitutional","incepator","Care este limba oficială a României?","Limba română","Limba engleză","Limba franceză");
+add("constitutional","incepator","Ce reprezintă drapelul României?","Un simbol național","Un act administrativ","O instituție publică");
+add("constitutional","incepator","Care este forma de guvernământ a României?","Republica","Monarhia absolută","Imperiul");
+add("constitutional","incepator","Ce reprezintă Parlamentul României?","Organul reprezentativ suprem al poporului român și unica autoritate legiuitoare a țării","O instanță judecătorească","O instituție privată");
+add("constitutional","incepator","Cine exercită puterea executivă la nivel central?","Guvernul, în cadrul atribuțiilor sale constituționale","Doar Parlamentul","Doar Curtea Constituțională");
+
+/* Intermediar */
+add("constitutional","mediu","Care este rolul principal al Curții Constituționale?","Garantarea supremației Constituției","Conducerea Guvernului","Adoptarea bugetului");
+add("constitutional","mediu","Cine exercită funcția legislativă la nivel național?","Parlamentul","Instanțele judecătorești","Consiliile locale");
+add("constitutional","mediu","Cine este șeful statului în România?","Președintele României","Prim-ministrul","Președintele Senatului");
+add("constitutional","mediu","Cum este ales Președintele României?","Prin vot universal, egal, direct, secret și liber exprimat","Prin numire de către Guvern","Prin votul exclusiv al judecătorilor");
+add("constitutional","mediu","Ce înseamnă principiul legalității?","Respectarea Constituției și a legilor este obligatorie","Legile pot fi ignorate de autorități","Doar cetățenii trebuie să respecte legea");
+add("constitutional","mediu","Ce este dreptul la apărare?","Un drept fundamental garantat de Constituție","O obligație exclusivă a martorilor","Un drept rezervat funcționarilor");
+add("constitutional","mediu","Ce este egalitatea în fața legii?","Principiul potrivit căruia cetățenii sunt egali în fața legii și a autorităților publice, fără privilegii și discriminări","Un privilegiu acordat unor categorii","O regulă aplicabilă doar funcționarilor");
+add("constitutional","mediu","Ce este libertatea de exprimare?","Dreptul de a exprima opinii și idei, în limitele prevăzute de Constituție și lege","Dreptul de a încălca orice lege","Obligația de a susține Guvernul");
+add("constitutional","mediu","Ce este autonomia locală?","Dreptul autorităților locale de a gestiona treburile publice locale în condițiile legii","Independența localităților față de stat","Dreptul de a adopta legi penale");
+add("constitutional","mediu","Ce este Avocatul Poporului?","O autoritate publică autonomă care apără drepturile și libertățile persoanelor în raporturile cu autoritățile publice","O instanță penală","O instituție bancară");
+
+/* Avansat */
+add("constitutional","avansat","Ce înseamnă controlul de constituționalitate?","Verificarea conformității actelor juridice cu Constituția","Verificarea oportunității tuturor deciziilor politice","Controlul veniturilor cetățenilor");
+add("constitutional","avansat","Ce efect are, în principiu, o decizie a Curții Constituționale?","Este general obligatorie de la data publicării, în condițiile Constituției","Este doar o recomandare","Se aplică numai persoanelor care au solicitat-o");
+add("constitutional","avansat","Cine poate sesiza Curtea Constituțională în cadrul controlului anterior promulgării legii?","Autoritățile și persoanele prevăzute de Constituție","Orice persoană în orice condiții","Numai primarul");
+add("constitutional","avansat","Ce presupune revizuirea Constituției?","Modificarea Constituției prin procedura specială prevăzută de aceasta","Modificarea prin simplă hotărâre de Guvern","Modificarea prin decizie a unui primar");
+add("constitutional","avansat","Ce limite există pentru revizuirea Constituției?","Limitele materiale și procedurale prevăzute de Constituție","Nu există nicio limită","Doar aprobarea Guvernului");
+add("constitutional","avansat","Ce este ordonanța de urgență?","Un act normativ al Guvernului adoptat în situații extraordinare, cu respectarea condițiilor constituționale","O hotărâre a unei instanțe","Un act emis de primar");
+add("constitutional","avansat","Ce înseamnă principiul separației și echilibrului puterilor?","Puterile statului sunt distincte și se controlează reciproc potrivit Constituției","O singură autoritate deține toate puterile","Instanțele sunt subordonate Guvernului");
+add("constitutional","avansat","Ce este imunitatea parlamentară?","Un regim constituțional special privind răspunderea parlamentarilor pentru voturi și opinii politice și alte garanții prevăzute de Constituție","Scutirea de orice lege","Dreptul de a nu plăti taxe");
+add("constitutional","avansat","Ce este răspunderea politică a Guvernului?","Guvernul răspunde politic în fața Parlamentului, potrivit Constituției","Guvernul răspunde numai în fața primarilor","Guvernul nu poate fi tras la răspundere");
+add("constitutional","avansat","Ce este moțiunea de cenzură?","Procedura parlamentară prin care se poate retrage încrederea acordată Guvernului","Un act al Curții Constituționale","O hotărâre a consiliului local");
+
+/* DREPTUL FAMILIEI — 30 ÎNTREBĂRI */
+
+/* Începător */
+add("familiei","incepator","Ce reglementează dreptul familiei?","Relațiile juridice de familie","Doar contractele comerciale","Doar infracțiunile");
+add("familiei","incepator","Care este o condiție esențială pentru încheierea căsătoriei?","Consimțământul liber al viitorilor soți","Aprobarea vecinilor","Existența unui contract de muncă");
+add("familiei","incepator","Unde se încheie căsătoria civilă?","În fața ofițerului de stare civilă, în condițiile legii","În fața unui angajator","În fața unui profesor");
+add("familiei","incepator","Ce este filiația?","Legătura juridică dintre copil și părinții săi","Un contract de muncă","O sancțiune penală");
+add("familiei","incepator","Ce reprezintă adopția?","Operațiunea juridică prin care se creează o legătură de filiație, în condițiile legii","Un contract comercial","O formă de concediu");
+add("familiei","incepator","Ce este divorțul?","Desfacerea căsătoriei prin una dintre modalitățile prevăzute de lege","Anularea automată a tuturor contractelor","O sancțiune penală");
+add("familiei","incepator","Ce este autoritatea părintească?","Ansamblul drepturilor și îndatoririlor părinților față de copil","Un drept exclusiv al bunicilor","O obligație a școlii");
+add("familiei","incepator","Cine trebuie să respecte interesul superior al copilului?","Autoritățile și persoanele implicate în deciziile privind copilul","Doar vecinii","Doar angajatorul părinților");
+add("familiei","incepator","Ce reprezintă rudenia?","Legătura bazată pe descendența unei persoane din alta sau pe faptul că mai multe persoane au un ascendent comun","Un contract de vânzare","O sancțiune administrativă");
+add("familiei","incepator","Ce este obligația de întreținere?","Obligația legală de a asigura sprijin material persoanelor îndreptățite","O donație către stat","O pedeapsă penală");
+
+/* Intermediar */
+add("familiei","mediu","Ce interes primează în luarea măsurilor privind copilul?","Interesul superior al copilului","Interesul financiar al vecinilor","Interesul angajatorului");
+add("familiei","mediu","Ce este regimul matrimonial?","Regulile privind raporturile patrimoniale dintre soți","Regulile privind timpul de muncă","Regulile privind răspunderea penală");
+add("familiei","mediu","Care este regimul matrimonial legal în România?","Comunitatea legală","Separația obligatorie de bunuri","Comunitatea universală obligatorie");
+add("familiei","mediu","Ce este convenția matrimonială?","Actul prin care viitorii soți sau soții aleg un alt regim matrimonial permis de lege","Un contract de muncă","O hotărâre judecătorească penală");
+add("familiei","mediu","Ce este domiciliul copilului?","Locul stabilit potrivit legii, relevant pentru viața și ocrotirea copilului","Locul de muncă al părinților","Locul unde se află școala în fiecare zi");
+add("familiei","mediu","Ce înseamnă exercitarea în comun a autorității părintești?","Părinții iau împreună deciziile importante privind copilul, potrivit legii","Doar un părinte are întotdeauna toate drepturile","Deciziile sunt luate de vecini");
+add("familiei","mediu","Ce este tutela minorului?","Măsura de ocrotire instituită în cazurile prevăzute de lege","O formă de adopție automată","Un contract comercial");
+add("familiei","mediu","Ce este curatela?","O măsură de ocrotire prevăzută de lege pentru anumite situații","O pedeapsă penală","O formă de divorț");
+add("familiei","mediu","Ce este rudenia în linie dreaptă?","Legătura dintre persoane care descind una din alta","Legătura dintre veri","Legătura dintre soți");
+add("familiei","mediu","Ce este rudenia în linie colaterală?","Legătura dintre persoane care au un ascendent comun, fără să descindă una din alta","Legătura dintre părinte și copil","Legătura dintre soți");
+
+/* Avansat */
+add("familiei","avansat","Ce este rezerva succesorală?","Partea din moștenire rezervată moștenitorilor rezervatari, în condițiile legii","O taxă de succesiune","O parte din salariu");
+add("familiei","avansat","Ce este reducțiunea liberalităților excesive?","Mecanismul prin care liberalitățile ce încalcă rezerva succesorală sunt reduse în condițiile legii","Anularea tuturor testamentelor","O sancțiune penală");
+add("familiei","avansat","Ce este partajul bunurilor comune?","Operațiunea de împărțire a bunurilor aflate în coproprietate","Un contract de muncă","O procedură penală");
+add("familiei","avansat","Ce reprezintă comunitatea legală de bunuri?","Regimul matrimonial în care bunurile dobândite în timpul regimului sunt comune, potrivit legii","Regimul în care toate bunurile sunt automat proprii","Un regim fiscal");
+add("familiei","avansat","Ce este separația de bunuri?","Regimul matrimonial în care fiecare soț are, în principiu, patrimoniu propriu distinct","Regimul în care soții nu pot deține bunuri","O formă de adopție");
+add("familiei","avansat","Ce este întreținerea datorată între foști soți?","O obligație posibilă în situațiile și condițiile prevăzute de lege","O obligație automată în orice divorț","O sancțiune penală");
+add("familiei","avansat","Ce efect juridic principal produce adopția?","Stabilirea filiației și a legăturilor de rudenie prevăzute de lege","Dobândirea automată a unei funcții publice","Încetarea cetățeniei");
+add("familiei","avansat","Ce este acțiunea în tăgada paternității?","Acțiunea prin care se contestă prezumția de paternitate în condițiile legii","Acțiunea de divorț","Acțiunea de partaj");
+add("familiei","avansat","Ce reprezintă obligația de întreținere între rude?","Obligația stabilită de lege în anumite raporturi de familie și condiții","O donație voluntară în orice situație","O obligație exclusiv fiscală");
+add("familiei","avansat","Ce este autoritatea părintească exclusivă?","Exercitarea autorității de către un singur părinte în situațiile stabilite de lege","Un drept automat al bunicilor","O sancțiune penală");
+
+/* DREPTUL MUNCII — 30 ÎNTREBĂRI */
+
+/* Începător */
+add("muncii","incepator","Ce document stabilește raportul individual de muncă?","Contractul individual de muncă","Contractul de vânzare","Actul de căsătorie");
+add("muncii","incepator","Cine este salariatul?","Persoana fizică ce prestează muncă în baza unui contract individual de muncă","Orice client","Orice acționar");
+add("muncii","incepator","Cine este angajatorul?","Persoana fizică sau juridică ce poate angaja forță de muncă potrivit legii","Orice elev","Orice client");
+add("muncii","incepator","Ce este salariul?","Contraprestația muncii depuse de salariat","O amendă","O taxă școlară");
+add("muncii","incepator","Ce este contractul individual de muncă?","Contractul prin care salariatul se obligă să presteze muncă pentru și sub autoritatea angajatorului, în schimbul salariului","Un contract de donație","Un contract de vânzare");
+add("muncii","incepator","Ce este concediul de odihnă?","Un drept anual plătit al salariatului","O sancțiune disciplinară","O perioadă fără drepturi");
+add("muncii","incepator","Ce este timpul de muncă?","Perioada în care salariatul prestează muncă, se află la dispoziția angajatorului și își îndeplinește atribuțiile","Timpul petrecut în vacanță","Doar timpul petrecut acasă");
+add("muncii","incepator","Ce este un contract pe durată determinată?","Un contract încheiat pentru o perioadă limitată, în condițiile legii","Un contract fără nicio limită","Un contract de vânzare");
+add("muncii","incepator","Ce este regulamentul intern?","Un document care stabilește reguli aplicabile la nivelul angajatorului, potrivit legii","Un cod penal","Un act de identitate");
+add("muncii","incepator","Ce este medicina muncii?","Activitatea de supraveghere a sănătății lucrătorilor în raport cu munca","O formă de concediu","O sancțiune disciplinară");
+
+/* Intermediar */
+add("muncii","mediu","Care este durata normală a timpului de muncă pentru salariații adulți cu normă întreagă?","8 ore pe zi și 40 de ore pe săptămână","10 ore pe zi și 60 de ore pe săptămână","4 ore pe săptămână");
+add("muncii","mediu","Ce reprezintă munca suplimentară?","Munca prestată peste durata normală a timpului de muncă săptămânal, în condițiile legii","Munca prestată în concediu de odihnă","Orice activitate voluntară");
+add("muncii","mediu","Ce este perioada de probă?","Perioada stabilită în condițiile legii pentru verificarea aptitudinilor salariatului","O perioadă fără contract","O formă de concediu");
+add("muncii","mediu","Ce este suspendarea contractului individual de muncă?","Suspendarea temporară a prestării muncii și a plății drepturilor salariale, în condițiile legii","Încetarea definitivă a contractului","Promovarea salariatului");
+add("muncii","mediu","Ce este demisia?","Actul unilateral de voință al salariatului prin care comunică încetarea contractului, cu respectarea legii","O concediere dispusă de angajator","O sancțiune penală");
+add("muncii","mediu","Ce este concedierea?","Încetarea contractului individual de muncă din inițiativa angajatorului, în condițiile legii","O promovare","O modificare automată a salariului");
+add("muncii","mediu","Ce este abaterea disciplinară?","O faptă în legătură cu munca, săvârșită cu vinovăție, prin care salariatul încalcă normele aplicabile","Orice opinie personală","Orice cerere de concediu");
+add("muncii","mediu","Ce este negocierea colectivă?","Negocierea dintre angajator sau organizația patronală și reprezentanții salariaților ori sindicat, în condițiile legii","O procedură penală","O negociere între clienți");
+add("muncii","mediu","Ce este contractul colectiv de muncă?","Convenția încheiată în scris între părțile îndreptățite, care stabilește condițiile de muncă și drepturile colective","Un contract de vânzare","Un act de stare civilă");
+add("muncii","mediu","Ce este securitatea și sănătatea în muncă?","Ansamblul măsurilor pentru protejarea vieții și sănătății lucrătorilor","O procedură de promovare","Un sistem de impozitare");
+
+/* Avansat */
+add("muncii","avansat","Ce principiu guvernează relațiile de muncă?","Libertatea muncii și interzicerea muncii forțate, potrivit Constituției și legii","Obligativitatea muncii fără contract","Subordonarea salariatului față de orice persoană");
+add("muncii","avansat","Ce este răspunderea patrimonială a salariatului?","Obligația de a repara paguba materială produsă angajatorului din vina sa și în legătură cu munca, în condițiile legii","Obligația de a plăti orice pierdere a firmei","O pedeapsă penală automată");
+add("muncii","avansat","Ce este nulitatea contractului individual de muncă?","Sancțiunea aplicabilă când la încheierea contractului nu au fost respectate condițiile legale de validitate","O formă de concediu","O promovare");
+add("muncii","avansat","Ce reprezintă transferul întreprinderii?","Transferul unei entități economice care își păstrează identitatea, cu efectele prevăzute de lege","Schimbarea automată a salariului","O procedură de divorț");
+add("muncii","avansat","Ce este concedierea pentru motive care nu țin de persoana salariatului?","Încetarea contractului determinată de desființarea locului de muncă pentru una sau mai multe cauze fără legătură cu persoana salariatului","O sancțiune disciplinară","O demisie");
+add("muncii","avansat","Ce reprezintă concedierea colectivă?","Concedierea unui număr de salariați care atinge pragurile și condițiile prevăzute de lege","Concedierea unui singur salariat în orice situație","Încetarea tuturor contractelor prin demisie");
+add("muncii","avansat","Ce este discriminarea în raporturile de muncă?","Tratamentul diferențiat interzis de lege pe criterii protejate","Orice diferență de salariu indiferent de motiv","Orice evaluare profesională");
+add("muncii","avansat","Ce este greva?","Încetarea colectivă și voluntară a lucrului de către salariați, în condițiile legii","O concediere individuală","O formă de concediu plătit");
+add("muncii","avansat","Ce este delegarea?","Exercitarea temporară, din dispoziția angajatorului, a unor lucrări sau sarcini în afara locului obișnuit de muncă, în condițiile legii","Schimbarea definitivă a angajatorului","Încetarea contractului");
+add("muncii","avansat","Ce este detașarea?","Schimbarea temporară a locului de muncă la un alt angajator, în condițiile legii","O sancțiune penală","O formă de concediu de odihnă");
+
+/* FUNCȚIILE QUIZULUI */
+
+let round=[];
+let current=0;
+let points=0;
+let player="Anonim";
+
+function shuffle(arr){
+let a=[...arr];
+for(let i=a.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
+
+function startQuiz(){
+player=document.getElementById("player").value.trim()||"Anonim";
+let cat=document.getElementById("category").value;
+let level=document.getElementById("level").value;
+round=shuffle(questions.filter(x=>
+(cat==="toate"||x.cat===cat)&&
+(level==="toate"||x.level===level)
+));
+if(!round.length){alert("Nu există întrebări.");return;}
+current=0;
+points=0;
+document.getElementById("start").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+showQuestion();
+}
+
+function showQuestion(){
+let item=round[current];
+document.getElementById("progress").textContent=
+"Întrebarea "+(current+1)+" din "+round.length;
+document.getElementById("question").textContent=item.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").classList.add("hidden");
+let area=document.getElementById("answers");
+area.innerHTML="";
+let answers=shuffle(item.a.map((text,index)=>({text,index})));
+answers.forEach(answer=>{
+let b=document.createElement("button");
+b.className="answer";
+b.textContent=answer.text;
+b.onclick=()=>chooseAnswer(answer.index);
+area.appendChild(b);
+});
+}
+
+function chooseAnswer(index){
+let item=round[current];
+document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+if(index===item.c){
+points++;
+document.getElementById("feedback").textContent="Corect! Felicitări!";
+}else{
+document.getElementById("feedback").textContent=
+"Răspuns greșit. Varianta corectă: "+item.a[item.c];
+}
+document.getElementById("next").textContent=
+current===round.length-1?"Vezi rezultatul":"Următoarea întrebare";
+document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion(){
+current++;
+if(current<round.length){showQuestion();}
+else{finishQuiz();}
+}
+
+function finishQuiz(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+let percent=Math.round(points/round.length*100);
+document.getElementById("score").textContent=
+points+" din "+round.length+" răspunsuri corecte";
+document.getElementById("message").textContent=
+"Rezultat: "+percent+"%.";
+saveScore();
+}
+
+function saveScore(){
+let scores=JSON.parse(localStorage.getItem("lexScores")||"[]");
+scores.push({name:player,points,total:round.length});
+scores.sort((a,b)=>(b.points/b.total)-(a.points/a.total));
+scores=scores.slice(0,10);
+localStorage.setItem("lexScores",JSON.stringify(scores));
+showLeaderboard();
+}
+
+function showLeaderboard(){
+let scores=JSON.parse(localStorage.getItem("lexScores")||"[]");
+let list=document.getElementById("leaderboard");
+list.innerHTML="";
+if(!scores.length){
+list.innerHTML="<li>Nu există încă rezultate.</li>";
+return;
+}
+scores.forEach(x=>{
+let li=document.createElement("li");
+li.textContent=x.name+" — "+x.points+"/"+x.total;
+list.appendChild(li);
+});
+}
+showLeaderboard();
+</script>
+</body>
+</html>
